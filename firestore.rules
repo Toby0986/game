@@ -40,7 +40,10 @@ service cloud.firestore {
       allow create: if validData();
 
       // 成績只能不變或變好（總分更高，或總分相同但用時更短）
-      allow update: if validData() && request.resource.data.rankKey >= resource.data.rankKey;
+      // 舊版程式寫入的紀錄沒有 rankKey 欄位，這種舊紀錄允許直接被新格式覆蓋
+      allow update: if validData()
+        && (!('rankKey' in resource.data)
+            || request.resource.data.rankKey >= resource.data.rankKey);
     }
   }
 }
