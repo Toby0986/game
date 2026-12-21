@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>名古屋 5 天 4 夜親子自由行｜12/24–12/28 視覺化行程總表</title>
+  <title>名古屋 5 天 4 夜親子自由行｜12/24–12/28 視覺化導航行程總表</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -12,7 +12,7 @@
       --text: #1f2937;
       --text-muted: #5b6472;
       --border: #e5e0d5;
-      --accent: #b43e2d; /* 名古屋暖紅 / 聖誕紅 */
+      --accent: #b43e2d;
       --accent-soft: #fdf2f0;
       --gold: #b88732;
       --teal: #1d6f72;
@@ -24,13 +24,7 @@
       --shadow: 0 4px 20px rgba(31, 41, 55, 0.06);
       --radius: 16px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg);
@@ -38,13 +32,7 @@
       line-height: 1.55;
       padding: 24px 16px 64px;
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    /* Header Hero */
+    .container { max-width: 1120px; margin: 0 auto; }
     .hero {
       background: linear-gradient(135deg, #2b2129 0%, #6e2929 55%, #b43e2d 100%);
       color: #ffffff;
@@ -55,9 +43,8 @@
       overflow: hidden;
       margin-bottom: 24px;
     }
-
     .hero::after {
-      content: "🎄";
+      content: "🗺️";
       position: absolute;
       right: 28px;
       bottom: -10px;
@@ -65,62 +52,33 @@
       opacity: 0.14;
       pointer-events: none;
     }
-
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px);
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.5px;
       margin-bottom: 12px;
     }
-
-    .hero h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .hero-sub {
-      font-size: 15px;
-      opacity: 0.92;
-      margin-bottom: 22px;
-    }
-
+    .hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .hero-sub { font-size: 15px; opacity: 0.92; margin-bottom: 22px; }
     .info-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
-
     .info-card {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
       padding: 12px 16px;
     }
-
-    .info-card .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      opacity: 0.82;
-      margin-bottom: 3px;
-    }
-
-    .info-card .value {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    /* Quick Nav */
+    .info-card .label { font-size: 11px; opacity: 0.82; margin-bottom: 3px; }
+    .info-card .value { font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .info-card a { color: #fff; text-decoration: underline; }
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
@@ -129,11 +87,10 @@
       position: sticky;
       top: 10px;
       z-index: 20;
-      background: rgba(246, 244, 239, 0.92);
+      background: rgba(246, 244, 239, 0.94);
       backdrop-filter: blur(8px);
       padding: 10px 0;
     }
-
     .nav-btn {
       text-decoration: none;
       color: var(--text);
@@ -146,22 +103,13 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
       transition: all 0.2s ease;
     }
-
-    .nav-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    /* Overview Strip */
+    .nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
       margin-bottom: 28px;
     }
-
     .ov-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -172,26 +120,9 @@
       flex-direction: column;
       gap: 6px;
     }
-
-    .ov-day {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .ov-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .ov-route {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Day Section */
+    .ov-day { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .ov-title { font-size: 14px; font-weight: 700; }
+    .ov-route { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -200,7 +131,6 @@
       margin-bottom: 28px;
       overflow: hidden;
     }
-
     .day-header {
       padding: 18px 24px;
       display: flex;
@@ -210,43 +140,20 @@
       gap: 12px;
       border-bottom: 1px solid var(--border);
     }
-
     .d1 .day-header { background: var(--accent-soft); border-left: 6px solid var(--accent); }
     .d2 .day-header { background: #fef9ec; border-left: 6px solid var(--gold); }
     .d3 .day-header { background: var(--indigo-soft); border-left: 6px solid var(--indigo); }
     .d4 .day-header { background: var(--teal-soft); border-left: 6px solid var(--teal); }
     .d5 .day-header { background: var(--green-soft); border-left: 6px solid var(--green); }
-
-    .day-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .day-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
+    .day-title-wrap { display: flex; align-items: center; gap: 12px; }
+    .day-num { font-size: 13px; font-weight: 800; color: #fff; padding: 4px 12px; border-radius: 999px; }
     .d1 .day-num { background: var(--accent); }
     .d2 .day-num { background: var(--gold); }
     .d3 .day-num { background: var(--indigo); }
     .d4 .day-num { background: var(--teal); }
     .d5 .day-num { background: var(--green); }
-
-    .day-header h2 {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .day-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .day-header h2 { font-size: 20px; font-weight: 800; }
+    .day-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-size: 12px;
       font-weight: 600;
@@ -256,7 +163,6 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-
     .day-tip {
       background: #fffcf5;
       border-bottom: 1px dashed #e6dcc6;
@@ -267,13 +173,7 @@
       align-items: flex-start;
       gap: 8px;
     }
-
-    /* Timeline */
-    .timeline {
-      padding: 20px 24px;
-      position: relative;
-    }
-
+    .timeline { padding: 20px 24px; position: relative; }
     .timeline-item {
       display: grid;
       grid-template-columns: 112px 34px 1fr;
@@ -281,11 +181,7 @@
       padding-bottom: 18px;
       position: relative;
     }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
+    .timeline-item:last-child { padding-bottom: 0; }
     .timeline-item::before {
       content: "";
       position: absolute;
@@ -295,206 +191,72 @@
       width: 2px;
       background: var(--border);
     }
-
-    .timeline-item:last-child::before {
-      display: none;
-    }
-
-    .t-time {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      text-align: right;
-      padding-top: 5px;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .timeline-item:last-child::before { display: none; }
+    .t-time { font-size: 13px; font-weight: 800; color: var(--text); text-align: right; padding-top: 5px; font-variant-numeric: tabular-nums; }
     .t-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--surface-alt);
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      z-index: 2;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface-alt); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; z-index: 2;
     }
-
-    .t-body {
-      background: var(--surface-alt);
-      border: 1px solid #ece8df;
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    .t-body h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
+    .t-body { background: var(--surface-alt); border: 1px solid #ece8df; border-radius: 12px; padding: 12px 16px; }
+    .t-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .t-body h3 { font-size: 15px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
     .pill-transport { background: #e8f0fe; color: #1a56db; }
     .pill-food { background: #fef3c7; color: #92400e; }
     .pill-spot { background: #e0f2fe; color: #075985; }
     .pill-shop { background: #fce7f3; color: #9d174d; }
     .pill-alert { background: #fee2e2; color: #b91c1c; }
     .pill-hotel { background: #ede9fe; color: #5b21b6; }
-
-    .t-desc {
-      font-size: 13px;
-      color: var(--text-muted);
+    .nav-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; transition: all 0.15s ease;
     }
-
-    .t-desc strong {
-      color: var(--text);
-    }
-
-    /* Footer Checklist */
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .box-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .box-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .checklist {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .checklist li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .checklist strong {
-      color: var(--text);
-    }
-
-    .print-bar {
-      text-align: center;
-      margin-top: 32px;
-    }
-
-    .btn-print {
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 10px 24px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    .btn-print:hover {
-      background: var(--accent);
-    }
-
-    /* Responsive */
+    .map-link:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .map-link.dir { background: #e8f0fe; border-color: #bdd3fc; color: #1a56db; }
+    .map-link.dir:hover { background: #1a56db; color: #ffffff; border-color: #1a56db; }
+    .t-desc { font-size: 13px; color: var(--text-muted); }
+    .t-desc strong { color: var(--text); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+    .box-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+    .box-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); }
+    .checklist li { display: flex; align-items: flex-start; gap: 8px; }
+    .checklist strong { color: var(--text); }
+    .print-bar { text-align: center; margin-top: 32px; }
+    .btn-print { background: var(--text); color: #fff; border: none; padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-print:hover { background: var(--accent); }
     @media (max-width: 860px) {
-      .overview-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .timeline-item {
-        grid-template-columns: 76px 30px 1fr;
-        gap: 10px;
-      }
-      .timeline-item::before {
-        left: 100px;
-      }
-      .t-time {
-        font-size: 12px;
-      }
-      .t-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 14px;
-      }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-item { grid-template-columns: 76px 30px 1fr; gap: 10px; }
+      .timeline-item::before { left: 100px; }
     }
-
     @media (max-width: 540px) {
       .hero { padding: 24px 20px; }
       .hero h1 { font-size: 24px; }
       .overview-grid { grid-template-columns: 1fr; }
       .day-header, .timeline, .day-tip { padding-left: 16px; padding-right: 16px; }
-      .timeline-item {
-        grid-template-columns: 30px 1fr;
-        gap: 8px 10px;
-      }
-      .timeline-item::before {
-        left: 14px;
-        top: 34px;
-      }
-      .t-time {
-        grid-column: 2;
-        text-align: left;
-        padding-top: 0;
-        color: var(--accent);
-        font-size: 12px;
-      }
-      .t-icon {
-        grid-row: 1 / 3;
-        grid-column: 1;
-      }
-      .t-body {
-        grid-column: 2;
-      }
+      .timeline-item { grid-template-columns: 30px 1fr; gap: 8px 10px; }
+      .timeline-item::before { left: 14px; top: 34px; }
+      .t-time { grid-column: 2; text-align: left; padding-top: 0; color: var(--accent); font-size: 12px; }
+      .t-icon { grid-row: 1 / 3; grid-column: 1; }
+      .t-body { grid-column: 2; }
     }
-
     @media print {
       body { background: #fff; padding: 0; }
       .quick-nav, .print-bar { display: none !important; }
-      .day-card, .hero, .box-card, .ov-card {
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .hero { color: #000; background: #fdf2f0 !important; border: 2px solid var(--accent); }
-      .info-card { border-color: #d6c5c2; background: #fff; }
+      .map-link { border-color: #94a3b8; color: #0f172a !important; background: #fff !important; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Hero Banner -->
     <header class="hero">
-      <div class="hero-badge">🇯🇵 2026 冬季親子自由行 ・ 5 大 3 小</div>
-      <h1>名古屋 5 天 4 夜圖文行程總表</h1>
-      <p class="hero-sub">12/24（四）– 12/28（一）｜紅眼出發・樂高樂園聖誕日・白川鄉合掌村・名花之鄉燈海・常滑招財貓</p>
+      <div class="hero-badge">🇯🇵 2026 冬季親子自由行 ・ 5 大 3 小 ・ 內建 Google Maps 導航</div>
+      <h1>名古屋 5 天 4 夜圖文導航行程表</h1>
+      <p class="hero-sub">12/24（四）– 12/28（一）｜點選每站右側「📍 地圖」開定位、「🧭 導航」直接帶路</p>
       <div class="info-grid">
         <div class="info-card">
           <div class="label">✈️ 去程航班（訂單：JAZHU9）</div>
@@ -506,7 +268,7 @@
         </div>
         <div class="info-card">
           <div class="label">🏨 連續入住 4 晚</div>
-          <div class="value">Hotel TRS NAGOYA<br>中村區太閤 1-11-10（近太閤通口）</div>
+          <div class="value">Hotel TRS NAGOYA<br><a href="https://www.google.com/maps/search/?api=1&query=Hotel%20TRS%20NAGOYA" target="_blank" rel="noopener">📍 中村區太閤 1-11-10</a></div>
         </div>
         <div class="info-card">
           <div class="label">👨‍👩‍👧‍👦 團體人數與提醒</div>
@@ -515,7 +277,6 @@
       </div>
     </header>
 
-    <!-- Sticky Navigation -->
     <nav class="quick-nav" aria-label="行程快速跳轉">
       <a href="#day1" class="nav-btn">D1｜12/24 抵達與榮夜景</a>
       <a href="#day2" class="nav-btn">D2｜12/25 樂高樂園</a>
@@ -525,139 +286,119 @@
       <a href="#tips" class="nav-btn">📌 行前與必備清單</a>
     </nav>
 
-    <!-- 5-Day Overview Strip -->
     <section class="overview-grid">
-      <div class="ov-card">
-        <div class="ov-day">DAY 1 ・ 12/24（四）</div>
-        <div class="ov-title">市區精華 ＆ 平安夜點燈</div>
-        <div class="ov-route">機場 → 名古屋寄行李 → 熱田神宮 → 大須 → 榮夜景 → 鰻魚飯</div>
-      </div>
-      <div class="ov-card">
-        <div class="ov-day">DAY 2 ・ 12/25（五）</div>
-        <div class="ov-title">聖誕節樂高樂園親子日</div>
-        <div class="ov-route">樂高樂園 → Maker's Pier → 則武花園購物 ＆ 親子丼</div>
-      </div>
-      <div class="ov-card">
-        <div class="ov-day">DAY 3 ・ 12/26（六）</div>
-        <div class="ov-title">白川鄉合掌村一日遊</div>
-        <div class="ov-route">08:30 跟團出發 → 飛驒高山 → 白川鄉 → ESCA 炸雞翅</div>
-      </div>
-      <div class="ov-card">
-        <div class="ov-day">DAY 4 ・ 12/27（日）</div>
-        <div class="ov-title">水族館 ＆ 名花之鄉燈海</div>
-        <div class="ov-route">名古屋港水族館 → 摩天輪/富士船 → 名花之鄉 → 飛驒牛</div>
-      </div>
-      <div class="ov-card">
-        <div class="ov-day">DAY 5 ・ 12/28（一）</div>
-        <div class="ov-title">常滑招財貓 ＆ 滿載返台</div>
-        <div class="ov-route">機場寄行李 → 常滑散步道 → Aeon/Costco → 機場返台</div>
-      </div>
+      <div class="ov-card"><div class="ov-day">DAY 1 ・ 12/24（四）</div><div class="ov-title">市區精華 ＆ 平安夜點燈</div><div class="ov-route">機場 → 寄行李 → 熱田神宮 → 大須 → 榮夜景 → 鰻魚飯</div></div>
+      <div class="ov-card"><div class="ov-day">DAY 2 ・ 12/25（五）</div><div class="ov-title">聖誕節樂高樂園親子日</div><div class="ov-route">樂高樂園 → Maker's Pier → 則武花園 ＆ 親子丼</div></div>
+      <div class="ov-card"><div class="ov-day">DAY 3 ・ 12/26（六）</div><div class="ov-title">白川鄉合掌村一日遊</div><div class="ov-route">08:30 跟團出發 → 飛驒高山 → 白川鄉 → ESCA 炸雞翅</div></div>
+      <div class="ov-card"><div class="ov-day">DAY 4 ・ 12/27（日）</div><div class="ov-title">水族館 ＆ 名花之鄉燈海</div><div class="ov-route">名古屋港水族館 → 摩天輪/富士船 → 名花之鄉 → 飛驒牛</div></div>
+      <div class="ov-card"><div class="ov-day">DAY 5 ・ 12/28（一）</div><div class="ov-title">常滑招財貓 ＆ 滿載返台</div><div class="ov-route">機場寄行李 → 常滑散步道 → Aeon/Costco → 機場返台</div></div>
     </section>
 
     <!-- DAY 1 -->
     <article id="day1" class="day-card d1">
       <div class="day-header">
-        <div class="day-title-wrap">
-          <span class="day-num">DAY 1</span>
-          <h2>12/24（四）紅眼抵達・熱田神宮・大須與榮聖誕夜景</h2>
-        </div>
-        <div class="day-tags">
-          <span class="tag">🚆 名鐵 μSKY</span>
-          <span class="tag">🏮 大須商店街</span>
-          <span class="tag">🎄 平安夜燈飾</span>
-        </div>
+        <div class="day-title-wrap"><span class="day-num">DAY 1</span><h2>12/24（四）紅眼抵達・熱田神宮・大須與榮聖誕夜景</h2></div>
+        <div class="day-tags"><span class="tag">🚆 名鐵 μSKY</span><span class="tag">🏮 大須商店街</span><span class="tag">🎄 平安夜燈飾</span></div>
       </div>
-      <div class="day-tip">
-        <span>💡</span>
-        <span><strong>體力調配策略：</strong>凌晨紅眼班機抵達，建議上午專攻「熱田神宮」，下午逛「大須＋榮」。若 15:00 前還有體力，再彈性去名古屋市科學館（17:00 閉館）；名古屋城建議略過避免大人小孩太累。</span>
-      </div>
+      <div class="day-tip"><span>💡</span><span><strong>體力調配策略：</strong>紅眼抵達建議上午專攻「熱田神宮」，下午逛「大須＋榮」。若 15:00 前還有體力再彈性去名古屋市科學館；名古屋城建議略過。</span></div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="t-time">00:00</div>
-          <div class="t-icon">🚐</div>
+          <div class="t-time">00:00</div><div class="t-icon">🚐</div>
           <div class="t-body">
-            <h3>台北市大同區 → 桃園機場 <span class="pill pill-transport">送機</span></h3>
+            <div class="t-top"><h3>台北市大同區 → 桃園機場 <span class="pill pill-transport">送機</span></h3>
+              <div class="nav-actions"><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%90%8C%E5%8D%80&destination=%E8%87%BA%E7%81%A3%E6%A1%83%E5%9C%92%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E7%AC%AC%E4%B8%80%E8%88%AA%E5%BB%88&travelmode=driving">🧭 導航</a></div>
+            </div>
             <div class="t-desc">建議預約 9 人座接送，8 人＋大行李箱最省力。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">02:55–06:25</div>
-          <div class="t-icon">✈️</div>
+          <div class="t-time">02:55–06:25</div><div class="t-icon">✈️</div>
           <div class="t-body">
-            <h3>Peach MM724｜桃園 (TPE) → 名古屋 (NGO) <span class="pill pill-transport">航班</span></h3>
+            <div class="t-top"><h3>Peach MM724｜桃園 (TPE) → 名古屋 (NGO) <span class="pill pill-transport">航班</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">📍 機場地圖</a></div>
+            </div>
             <div class="t-desc">訂單編號：<strong>JAZHU9</strong>｜桃園 T1 起飛、中部國際機場 T1 抵達。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">07:00–08:00</div>
-          <div class="t-icon">🚄</div>
+          <div class="t-time">07:00–08:00</div><div class="t-icon">🚄</div>
           <div class="t-body">
-            <h3>名鐵 μSKY：中部國際機場 → 名鐵名古屋站 <span class="pill pill-transport">全車指定席</span></h3>
-            <div class="t-desc">約 28 分鐘直達，帶小孩與大行李加購特別車輛券（450 日圓）確保有位有行李架。</div>
+            <div class="t-top"><h3>名鐵 μSKY：中部國際機場 → 名鐵名古屋站 <span class="pill pill-transport">全車指定席</span></h3>
+              <div class="nav-actions"><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85&destination=%E5%90%8D%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">約 28 分鐘直達，加購特別車輛券（450 日圓）確保座位與行李架。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">08:00–09:00</div>
-          <div class="t-icon">🧳</div>
+          <div class="t-time">08:00–09:00</div><div class="t-icon">🧳</div>
           <div class="t-body">
-            <h3>NAGOYA BAGGAGE SERVICE 寄放行李 ＆ 早餐 <span class="pill pill-transport">行李</span></h3>
-            <div class="t-desc">名鐵巴士中心 1 樓（08:00–20:00，最後領取 19:30），可寄大型行李、胖胖箱；也可詢問<strong>當日配送至飯店服務</strong>（18:00 前送達）。</div>
+            <div class="t-top"><h3>NAGOYA BAGGAGE SERVICE 寄放行李 <span class="pill pill-transport">行李</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%89%84%E3%83%90%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E6%89%8B%E8%8D%B7%E7%89%A9%E9%A0%90%E3%81%8B%E3%82%8A%E6%89%80">📍 地圖</a></div>
+            </div>
+            <div class="t-desc">名鐵巴士中心 1 樓（08:00–20:00）；也可詢問當日配送至飯店服務。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">09:30–11:30</div>
-          <div class="t-icon">⛩️</div>
+          <div class="t-time">09:30–11:30</div><div class="t-icon">⛩️</div>
           <div class="t-body">
-            <h3>熱田神宮參拜 <span class="pill pill-spot">經典景點</span></h3>
-            <div class="t-desc">名鐵名古屋站搭名鐵本線至「神宮前站」（約 7 分鐘），森林步道平緩好走，紅眼後散步最舒服。</div>
+            <div class="t-top"><h3>熱田神宮參拜 <span class="pill pill-spot">經典景點</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E7%94%B0%E7%A5%9E%E5%AE%AE">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%90%8D%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85&destination=%E7%86%B1%E7%94%B0%E7%A5%9E%E5%AE%AE&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">搭名鐵本線至「神宮前站」步行 3 分鐘，森林步道平緩好走。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">12:00–13:30</div>
-          <div class="t-icon">🐷</div>
+          <div class="t-time">12:00–13:30</div><div class="t-icon">🐷</div>
           <div class="t-body">
-            <h3>午餐：矢場味噌豬排（大須一帶／矢場町本店） <span class="pill pill-food">必吃美食</span></h3>
-            <div class="t-desc">搭地鐵名城線至「矢場町站」。8 人建議 11:30 提早排隊，必點「鐵板味噌豬排」。</div>
+            <div class="t-top"><h3>午餐：矢場味噌豬排（矢場町本店） <span class="pill pill-food">必吃美食</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93%20%E7%9F%A2%E5%A0%B4%E7%94%BA%E6%9C%AC%E5%BA%97">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E7%86%B1%E7%94%B0%E7%A5%9E%E5%AE%AE&destination=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93%20%E7%9F%A2%E5%A0%B4%E7%94%BA%E6%9C%AC%E5%BA%97&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">8 人建議 11:30 提早排隊，必點「鐵板味噌豬排」。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">13:30–16:30</div>
-          <div class="t-icon">🛍️</div>
+          <div class="t-time">13:30–16:30</div><div class="t-icon">🛍️</div>
           <div class="t-body">
-            <h3>大須觀音 → 大須商業街 → スギ薬局 萬松寺店 <span class="pill pill-shop">逛街藥妝</span></h3>
-            <div class="t-desc">可買飼料餵鴿子，順路藥妝補貨。<strong>彈性備案：</strong>體力佳且 15:00 前可步行順遊「名古屋市科學館」。</div>
+            <div class="t-top"><h3>大須觀音 → 大須商店街 → スギ薬局 萬松寺店 <span class="pill pill-shop">逛街藥妝</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%A0%88%E8%A6%B3%E9%9F%B3">📍 大須觀音</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AE%E8%96%AC%E5%B1%80%20%E5%A4%A7%E9%A0%88%E4%B8%87%E6%9D%BE%E5%AF%BA%E5%BA%97">📍 藥妝</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%A7%91%E5%AD%A6%E9%A4%A8">📍 科學館</a></div>
+            </div>
+            <div class="t-desc">順路補貨藥妝；若 15:00 前體力佳可彈性去名古屋市科學館。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">17:00–19:30</div>
-          <div class="t-icon">🗼</div>
+          <div class="t-time">17:00–19:30</div><div class="t-icon">🗼</div>
           <div class="t-body">
-            <h3>榮商圈：中日大樓 → 綠洲 21 → 名古屋電視塔 <span class="pill pill-spot">平安夜夜景</span></h3>
-            <div class="t-desc">中日大樓 <strong>SAKAeL MARCHE</strong> 買特產、線香與中川正七商店；頂樓「水之宇宙船」拍電視塔聖誕燈海。</div>
+            <div class="t-top"><h3>榮商圈：中日大樓 → 綠洲 21 → 名古屋電視塔 <span class="pill pill-spot">平安夜夜景</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%97%A5%E3%83%93%E3%83%AB">📍 中日大樓</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921">📍 綠洲21</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%A0%88%E5%95%86%E5%BA%97%E8%A1%97&destination=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">逛 SAKAeL MARCHE、中川正七商店，頂樓拍聖誕燈飾與電視塔。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">20:00–21:30</div>
-          <div class="t-icon">🍱</div>
+          <div class="t-time">20:00–21:30</div><div class="t-icon">🍱</div>
           <div class="t-body">
-            <h3>晚餐：Maruya Honten 名駅 3 丁目鰻魚飯 <span class="pill pill-food">建議預約</span></h3>
-            <div class="t-desc">搭東山線回名古屋站。必點「鰻魚飯三吃」，8 人用餐強烈建議<strong>提前線上訂位</strong>。</div>
+            <div class="t-top"><h3>晚餐：Maruya Honten 名駅 3 丁目鰻魚飯 <span class="pill pill-food">建議預約</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%8B%E3%82%84%E6%9C%AC%E5%BA%97%20%E5%90%8D%E9%A7%853%E4%B8%81%E7%9B%AE%E5%BA%97">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E3%82%AA%E3%82%A2%E3%82%B7%E3%82%B921&destination=%E3%81%BE%E3%82%8B%E3%82%84%E6%9C%AC%E5%BA%97%20%E5%90%8D%E9%A7%853%E4%B8%81%E7%9B%AE%E5%BA%97&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">8 人用餐強烈建議提前線上訂位，必點鰻魚飯三吃。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">21:30–22:30</div>
-          <div class="t-icon">🛒</div>
+          <div class="t-time">21:30–22:30</div><div class="t-icon">🛒</div>
           <div class="t-body">
-            <h3>千里馬藥局 ＆ マックスバリュ太閤店 <span class="pill pill-shop">宵夜早餐</span></h3>
-            <div class="t-desc">千里馬藥局在太閤通口對面（留意打烊時間）；MaxValu 為 24H 超市，買隔天早餐水果超方便。</div>
+            <div class="t-top"><h3>千里馬藥局 ＆ マックスバリュ太閤店 <span class="pill pill-shop">宵夜早餐</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E9%87%8C%E9%A6%AC%E8%96%AC%E5%B1%80%20%E5%90%8D%E5%8F%A4%E5%B1%8B">📍 千里馬</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%A4%AA%E9%96%A4%E5%BA%97">📍 MaxValu</a></div>
+            </div>
+            <div class="t-desc">24 小時超市買隔天早餐水果、飲料最方便。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">22:30</div>
-          <div class="t-icon">🏨</div>
+          <div class="t-time">22:30</div><div class="t-icon">🏨</div>
           <div class="t-body">
-            <h3>入住 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
-            <div class="t-desc">公寓式飯店（附廚房與洗脫烘衣機），好好休息迎接明天聖誕節！</div>
+            <div class="t-top"><h3>入住 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel%20TRS%20NAGOYA">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%A4%AA%E9%96%A4%E5%BA%97&destination=Hotel%20TRS%20NAGOYA&travelmode=walking">🧭 步行</a></div>
+            </div>
+            <div class="t-desc">中村區太閤 1-11-10（附廚房與洗脫烘衣機）。</div>
           </div>
         </div>
       </div>
@@ -666,59 +407,45 @@
     <!-- DAY 2 -->
     <article id="day2" class="day-card d2">
       <div class="day-header">
-        <div class="day-title-wrap">
-          <span class="day-num">DAY 2</span>
-          <h2>12/25（五）聖誕節樂高樂園親子日・則武花園購物</h2>
-        </div>
-        <div class="day-tags">
-          <span class="tag">🧱 LEGOLAND Japan</span>
-          <span class="tag">📚 巨型書牆</span>
-          <span class="tag">🍗 鳥開親子丼</span>
-        </div>
+        <div class="day-title-wrap"><span class="day-num">DAY 2</span><h2>12/25（五）聖誕節樂高樂園親子日・則武花園購物</h2></div>
+        <div class="day-tags"><span class="tag">🧱 LEGOLAND Japan</span><span class="tag">📚 巨型書牆</span><span class="tag">🍗 鳥開親子丼</span></div>
       </div>
-      <div class="day-tip">
-        <span>💡</span>
-        <span><strong>親子亮點：</strong>5 歲與 9 歲正是樂高樂園的黃金年齡，幾乎所有設施都能玩！聖誕節當天園區會有節慶裝飾，記得提早出門搶熱門設施。</span>
-      </div>
+      <div class="day-tip"><span>💡</span><span><strong>親子亮點：</strong>5 歲與 9 歲正是樂高樂園黃金年齡，建議一入園先衝熱門設施與 4D 電影。</span></div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="t-time">08:45–09:30</div>
-          <div class="t-icon">🚈</div>
+          <div class="t-time">08:45–16:00</div><div class="t-icon">🧱</div>
           <div class="t-body">
-            <h3>名古屋站 → 青波線 → 金城埠頭站 <span class="pill pill-transport">車程約 24 分</span></h3>
-            <div class="t-desc">出站沿彩繪步道步行約 5 分鐘直達樂高樂園大門。</div>
+            <div class="t-top"><h3>日本樂高樂園（含園區內午餐） <span class="pill pill-spot">全日放電</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=LEGOLAND%20Japan%20Resort">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Hotel%20TRS%20NAGOYA&destination=LEGOLAND%20Japan%20Resort&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">搭青波線至「金城埠頭站」步行 5 分鐘。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">09:30–16:00</div>
-          <div class="t-icon">🧱</div>
+          <div class="t-time">16:00–17:30</div><div class="t-icon">📸</div>
           <div class="t-body">
-            <h3>日本樂高樂園（含園區內午餐） <span class="pill pill-spot">全日放電</span></h3>
-            <div class="t-desc">推薦先玩「潛水艇冒險」、「飛龍過山車」與 4D 電影。午餐推薦空間寬敞的 <strong>Knight's Table</strong> 或造型漢堡。</div>
+            <div class="t-top"><h3>Maker's Pier 周邊散步拍照 <span class="pill pill-spot">歐風商場</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maker%27s%20Pier%20Nagoya">📍 地圖</a></div>
+            </div>
+            <div class="t-desc">樂高樂園大門外緊鄰的開放式商場。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">16:00–17:30</div>
-          <div class="t-icon">📸</div>
+          <div class="t-time">18:00–21:00</div><div class="t-icon">📚</div>
           <div class="t-body">
-            <h3>Maker's Pier 周邊散步拍照 <span class="pill pill-spot">歐風商場</span></h3>
-            <div class="t-desc">就在樂高樂園大門外，有噴水池燈光與樂高裝置藝術，傍晚散步氛圍極佳。</div>
+            <div class="t-top"><h3>イオンモール Nagoya Noritake Garden <span class="pill pill-shop">購物＋晚餐</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%20Nagoya%20Noritake%20Garden">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Maker%27s%20Pier%20Nagoya&destination=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%20Nagoya%20Noritake%20Garden&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">拍 TSUTAYA 巨型書牆、吃鳥開總本家親子丼、逛 Glam Beautique 藥妝免稅。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">18:00–21:00</div>
-          <div class="t-icon">📚</div>
+          <div class="t-time">21:30</div><div class="t-icon">🏨</div>
           <div class="t-body">
-            <h3>イオンモール Nagoya Noritake Garden <span class="pill pill-shop">購物＋晚餐</span></h3>
-            <div class="t-desc">搭青波線回名古屋站轉地鐵 1 站至「龜島站」。必拍 <strong>TSUTAYA 巨型書牆</strong>；晚餐吃 <strong>鳥開總本家親子丼</strong>；藥妝於 <strong>Glam Beautique</strong> 採買免稅。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">21:30</div>
-          <div class="t-icon">🏨</div>
-          <div class="t-body">
-            <h3>返回 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
-            <div class="t-desc">早點休息，準備隔天 08:30 出發的白川鄉一日遊。</div>
+            <div class="t-top"><h3>返回 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
+              <div class="nav-actions"><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%20Nagoya%20Noritake%20Garden&destination=Hotel%20TRS%20NAGOYA&travelmode=walking">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">準備隔天 08:30 白川鄉一日遊。</div>
           </div>
         </div>
       </div>
@@ -727,51 +454,36 @@
     <!-- DAY 3 -->
     <article id="day3" class="day-card d3">
       <div class="day-header">
-        <div class="day-title-wrap">
-          <span class="day-num">DAY 3</span>
-          <h2>12/26（六）白川鄉合掌村＋飛驒高山一日遊</h2>
-        </div>
-        <div class="day-tags">
-          <span class="tag">❄️ 冬季雪景</span>
-          <span class="tag">🚌 專車一日遊</span>
-          <span class="tag">🍗 世界の山ちゃん</span>
-        </div>
+        <div class="day-title-wrap"><span class="day-num">DAY 3</span><h2>12/26（六）白川鄉合掌村＋飛驒高山一日遊</h2></div>
+        <div class="day-tags"><span class="tag">❄️ 冬季雪景</span><span class="tag">🚌 專車一日遊</span><span class="tag">🍗 世界の山ちゃん</span></div>
       </div>
-      <div class="day-tip">
-        <span>❄️</span>
-        <span><strong>低溫防寒提醒：</strong>12 月底高山/白川鄉氣溫約 <strong>-2°C ～ 5°C</strong> 且路面可能結冰，務必幫 3 位小朋友準備<strong>防滑防水靴、帽子手套、暖暖包</strong>！</span>
-      </div>
+      <div class="day-tip"><span>❄️</span><span><strong>低溫防寒提醒：</strong>氣溫約 -2°C ～ 5°C 且路面易結冰，務必穿防滑防水靴、毛帽手套並貼暖暖包。</span></div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="t-time">08:00–08:30</div>
-          <div class="t-icon">📍</div>
+          <div class="t-time">08:00–08:30</div><div class="t-icon">📍</div>
           <div class="t-body">
-            <h3>名古屋站集合報到（成人 5、兒童 3） <span class="pill pill-alert">提早 15 分</span></h3>
-            <div class="t-desc">依憑證指定的集合點報到（通常位於名古屋站太閤通口周邊，離飯店步行 10 分鐘內）。</div>
+            <div class="t-top"><h3>名古屋站集合報到（成人 5、兒童 3） <span class="pill pill-alert">提早 15 分</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%20%E5%A4%AA%E9%96%A4%E9%80%9A%E5%8F%A3">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Hotel%20TRS%20NAGOYA&destination=%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%20%E5%A4%AA%E9%96%A4%E9%80%9A%E5%8F%A3&travelmode=walking">🧭 步行</a></div>
+            </div>
+            <div class="t-desc">依一日遊憑證指定位置報到。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">08:30–18:30</div>
-          <div class="t-icon">🏔️</div>
+          <div class="t-time">08:30–18:30</div><div class="t-icon">🏔️</div>
           <div class="t-body">
-            <h3>白川鄉合掌村 ＋ 飛驒高山老街一日遊 <span class="pill pill-spot">必去重點</span></h3>
-            <div class="t-desc"><strong>高山上三之町古街：</strong>必吃飛驒牛握壽司、可樂餅、五平餅。<br><strong>白川鄉合掌村：</strong>漫步童話合掌造聚落，時間允許推薦上天守閣展望台拍全景。</div>
+            <div class="t-top"><h3>白川鄉合掌村 ＋ 飛驒高山老街 <span class="pill pill-spot">必去重點</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%B7%9D%E9%83%B7">📍 白川鄉</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B1%B1%E5%8F%A4%E3%81%84%E7%94%BA%E4%B8%A6">📍 飛驒高山</a></div>
+            </div>
+            <div class="t-desc">高山吃飛驒牛握壽司、五平餅；白川鄉拍合掌造聚落。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">19:00–21:30</div>
-          <div class="t-icon">🍗</div>
+          <div class="t-time">19:00–21:30</div><div class="t-icon">🍗</div>
           <div class="t-body">
-            <h3>新幹線地下街 エスカ（ESCA）＆ 世界の山ちゃん <span class="pill pill-food">晚餐＋伴手禮</span></h3>
-            <div class="t-desc">解散後直接下樓避寒。招牌炸雞翅可請店員做「<strong>胡椒少なめ／なし（少/無胡椒）</strong>」給小朋友吃；地下街也能一次買齊蝦餅等名古屋伴手禮。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">21:30</div>
-          <div class="t-icon">🏨</div>
-          <div class="t-body">
-            <h3>返回 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
-            <div class="t-desc">把厚重衣物整理烘乾，準備迎接明天海港＋燈海行程。</div>
+            <div class="t-top"><h3>ESCA 地下街 ＆ 世界の山ちゃん <span class="pill pill-food">晚餐＋伴手禮</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%82%B9%E3%82%AB%20%E5%9C%B0%E4%B8%8B%E8%A1%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B">📍 ESCA</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%96%E7%95%8C%E3%81%AE%E5%B1%B1%E3%81%A1%E3%82%83%E3%82%93%20%E3%82%A8%E3%82%B9%E3%82%AB%E5%BA%97">📍 山ちゃん</a></div>
+            </div>
+            <div class="t-desc">炸雞翅可請店員做少/無胡椒給小朋友吃。</div>
           </div>
         </div>
       </div>
@@ -780,83 +492,45 @@
     <!-- DAY 4 -->
     <article id="day4" class="day-card d4">
       <div class="day-header">
-        <div class="day-title-wrap">
-          <span class="day-num">DAY 4</span>
-          <h2>12/27（日）名古屋港水族館・名花之鄉冬季燈海・飛驒牛</h2>
-        </div>
-        <div class="day-tags">
-          <span class="tag">🐬 海豚虎鯨秀</span>
-          <span class="tag">✨ 光之隧道</span>
-          <span class="tag">🥩 馬喰一代</span>
-        </div>
+        <div class="day-title-wrap"><span class="day-num">DAY 4</span><h2>12/27（日）名古屋港水族館・名花之鄉冬季燈海・飛驒牛</h2></div>
+        <div class="day-tags"><span class="tag">🐬 海豚虎鯨秀</span><span class="tag">✨ 光之隧道</span><span class="tag">🥩 馬喰一代</span></div>
       </div>
-      <div class="day-tip">
-        <span>⚠️</span>
-        <span><strong>動線優化提醒：</strong>已將「馬喰一代 飛驒牛」調整到<strong>名花之鄉燈海結束返回名古屋站後</strong>享用（預約 20:30），避免下午提早離港趕吃飯而壓縮看燈海的時間。</span>
-      </div>
+      <div class="day-tip"><span>⚠️</span><span><strong>動線優化提醒：</strong>馬喰一代建議排在名花之鄉燈海結束回名古屋站後（20:30 場次）。</span></div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="t-time">08:45–09:30</div>
-          <div class="t-icon">🚇</div>
+          <div class="t-time">09:30–13:30</div><div class="t-icon">🐬</div>
           <div class="t-body">
-            <h3>名古屋站 → 榮轉名城線 → 名古屋港站 <span class="pill pill-transport">約 35 分鐘</span></h3>
-            <div class="t-desc">從 3 號出口步行約 5 分鐘即達水族館。</div>
+            <div class="t-top"><h3>名古屋港水族館（成人 5、國中小 2）＆ 午餐 <span class="pill pill-spot">門票已備</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Hotel%20TRS%20NAGOYA&destination=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">先看海豚與虎鯨秀，午餐可選館內或隔壁 JETTY。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">09:30–13:30</div>
-          <div class="t-icon">🐬</div>
+          <div class="t-time">13:30–15:30</div><div class="t-icon">🚢</div>
           <div class="t-body">
-            <h3>名古屋港水族館（成人 5、國中小 2）＆ 午餐 <span class="pill pill-spot">門票已備</span></h3>
-            <div class="t-desc">一入園先確認<strong>海豚表演與虎鯨訓練時間</strong>。午餐可選館內海景餐廳或隔壁 <strong>JETTY 美食廣場</strong>（座位多好找）。</div>
+            <div class="t-top"><h3>南極觀測船富士 ＆ 名古屋港摩天輪 <span class="pill pill-spot">港邊特色</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%A5%B5%E8%A6%B3%E6%B8%AC%E8%88%B9%E3%81%B5%E3%81%98">📍 富士船</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E3%82%B7%E3%83%BC%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%A9%E3%83%B3%E3%83%89">📍 摩天輪</a></div>
+            </div>
+            <div class="t-desc">登船參觀破冰船，再搭摩天輪看伊勢灣海景。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">13:30–15:30</div>
-          <div class="t-icon">🚢</div>
+          <div class="t-time">15:30–19:30</div><div class="t-icon">✨</div>
           <div class="t-body">
-            <h3>南極觀測船富士 ＆ 名古屋港摩天輪 <span class="pill pill-spot">港邊特色</span></h3>
-            <div class="t-desc">登上真實破冰船參觀船長室，再搭摩天輪（約 15 分鐘一圈）眺望伊勢灣海景。</div>
+            <div class="t-top"><h3>名花之鄉冬季燈海（直達巴士） <span class="pill pill-spot">絕美燈海</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%90%8D%E9%89%84%E3%83%90%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&destination=%E3%81%AA%E3%81%B0%E3%81%AA%E3%81%AE%E9%87%8C&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">名鐵巴士中心 3F 22 號乘車處搭直達巴士，17:00 點燈後拍光之隧道。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">15:30–17:00</div>
-          <div class="t-icon">🚌</div>
+          <div class="t-time">20:30–22:00</div><div class="t-icon">🥩</div>
           <div class="t-body">
-            <h3>移動前往「名花之鄉（なばなの里）」 <span class="pill pill-transport">直達巴士</span></h3>
-            <div class="t-desc">先搭地鐵回名古屋站，至<strong>名鐵巴士中心 3 樓 22 號乘車處</strong>搭直達巴士（約 30–35 分鐘直達門口免轉車）。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">17:00–19:30</div>
-          <div class="t-icon">✨</div>
-          <div class="t-body">
-            <h3>名花之鄉冬季燈海（Winter Illumination） <span class="pill pill-spot">絕美燈海</span></h3>
-            <div class="t-desc">17:00 左右點燈！必拍「<strong>光之隧道</strong>」與年度主燈區。門票含 1,000 日圓抵用券可買熱飲點心或伴手禮。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">19:30–20:15</div>
-          <div class="t-icon">🚌</div>
-          <div class="t-body">
-            <h3>搭直達巴士返回名古屋站 <span class="pill pill-transport">回程巴士</span></h3>
-            <div class="t-desc">約 30–35 分鐘返抵名鐵巴士中心。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">20:30–22:00</div>
-          <div class="t-icon">🥩</div>
-          <div class="t-body">
-            <h3>晚餐：馬喰一代 飛驒牛（名古屋 WEST / 名駅店） <span class="pill pill-food">務必預約</span></h3>
-            <div class="t-desc">8 人大桌務必<strong>提前網路訂位</strong>，並確認該分店最後點餐時間（通常營業至 22:30/23:00）。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">22:15</div>
-          <div class="t-icon">🏨</div>
-          <div class="t-body">
-            <h3>返回 Hotel TRS NAGOYA <span class="pill pill-hotel">住宿</span></h3>
-            <div class="t-desc">今晚打包大行李，明天一早退房直奔機場周邊玩！</div>
+            <div class="t-top"><h3>晚餐：馬喰一代 飛驒牛（名古屋 WEST / 名駅店） <span class="pill pill-food">務必預約</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%AC%E5%96%B0%E4%B8%80%E4%BB%A3%20%E5%90%8D%E5%8F%A4%E5%B1%8B">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%90%8D%E9%89%84%E3%83%90%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&destination=%E9%A6%AC%E5%96%B0%E4%B8%80%E4%BB%A3%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20WEST&travelmode=walking">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">8 人大桌務必提前網路訂位並確認最後點餐時間。</div>
           </div>
         </div>
       </div>
@@ -865,98 +539,67 @@
     <!-- DAY 5 -->
     <article id="day5" class="day-card d5">
       <div class="day-header">
-        <div class="day-title-wrap">
-          <span class="day-num">DAY 5</span>
-          <h2>12/28（一）常滑招財貓散步道・機場旁購物中心・返台</h2>
-        </div>
-        <div class="day-tags">
-          <span class="tag">🐱 巨大招財貓</span>
-          <span class="tag">🛒 Aeon / Costco</span>
-          <span class="tag">✈️ 22:50 返台</span>
-        </div>
+        <div class="day-title-wrap"><span class="day-num">DAY 5</span><h2>12/28（一）常滑招財貓散步道・機場旁購物中心・返台</h2></div>
+        <div class="day-tags"><span class="tag">🐱 巨大招財貓</span><span class="tag">🛒 Aeon / Costco</span><span class="tag">✈️ 22:50 返台</span></div>
       </div>
-      <div class="day-tip">
-        <span>💡</span>
-        <span><strong>順序優化提醒：</strong>退房後建議<strong>先去中部國際機場寄放行李</strong>，再輕裝搭 1 站去常滑；另外原訂「麵家獅子丸」在名古屋市區，改在 <strong>Aeon Mall 常滑</strong> 用餐避免來回拉車 1.5 小時！</span>
-      </div>
+      <div class="day-tip"><span>💡</span><span><strong>順序優化提醒：</strong>退房後建議先去機場寄行李再搭 1 站去常滑；午餐改在 Aeon Mall 常滑避免來回拉車。</span></div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="t-time">08:30–09:30</div>
-          <div class="t-icon">🧳</div>
+          <div class="t-time">08:30–09:30</div><div class="t-icon">🧳</div>
           <div class="t-body">
-            <h3>退房 → 中部國際機場先行寄放行李 <span class="pill pill-transport">輕裝出發</span></h3>
-            <div class="t-desc">搭名鐵至機場 T1，將所有大箱存入 2F/3F 大型置物櫃或 <strong>Baggage Storage 寄放櫃檯</strong>（當天確認最晚領取時間）。</div>
+            <div class="t-top"><h3>退房 → 中部國際機場先行寄放行李 <span class="pill pill-transport">輕裝出發</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF">📍 地圖</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E5%90%8D%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85&destination=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">寄放大行李後再搭空港線 1 站去常滑。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">09:45–12:00</div>
-          <div class="t-icon">🐱</div>
+          <div class="t-time">09:45–12:00</div><div class="t-icon">🐱</div>
           <div class="t-body">
-            <h3>常滑市陶瓷器散步道（巨大招財貓・土管坂） <span class="pill pill-spot">拍照散步</span></h3>
-            <div class="t-desc">從機場搭名鐵空港線僅 <strong>1 站（約 3 分鐘）</strong> 到常滑站。必拍探頭的巨貓「<strong>Tokonyan</strong>」與復古紅磚陶管斜坡「<strong>土管坂</strong>」。</div>
+            <div class="t-top"><h3>常滑市陶瓷器散步道（巨大招財貓・土管坂） <span class="pill pill-spot">拍照散步</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%81%93%E3%81%AB%E3%82%83%E3%82%93%20%E5%B8%B8%E6%BB%91">📍 招財貓</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%9C%9F%E7%AE%A1%E5%9D%82%20%E5%B8%B8%E6%BB%91">📍 土管坂</a><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85&destination=%E5%B8%B8%E6%BB%91%E9%A7%85&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">拍探頭巨貓 Tokonyan 與復古陶管斜坡土管坂。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">12:00–13:30</div>
-          <div class="t-icon">🍜</div>
+          <div class="t-time">12:00–17:30</div><div class="t-icon">🛍️</div>
           <div class="t-body">
-            <h3>午餐：イオンモール常滑 Aeon Mall 美食街 <span class="pill pill-food">順路替代</span></h3>
-            <div class="t-desc">從常滑站步行約 10–15 分鐘（或搭免費接駁車）。商場門口還有全球最大室內招財貓「お多福」可以拍照！</div>
+            <div class="t-top"><h3>Aeon Mall 常滑 → Mentai Park → Costco 中部機場店 <span class="pill pill-shop">最後掃貨</span></h3>
+              <div class="nav-actions"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%B8%B8%E6%BB%91">📍 Aeon</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E3%83%91%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%93%E3%81%AA%E3%82%81">📍 Mentai Park</a><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3%20%E4%B8%AD%E9%83%A8%E7%A9%BA%E6%B8%AF%E5%80%89%E5%BA%AB%E5%BA%97">📍 Costco</a></div>
+            </div>
+            <div class="t-desc">午餐在 Aeon Mall 美食街；Costco 僅收 Mastercard 或日幣現金。</div>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="t-time">13:30–17:30</div>
-          <div class="t-icon">🛍️</div>
+          <div class="t-time">18:00–22:50</div><div class="t-icon">✈️</div>
           <div class="t-body">
-            <h3>Aeon Mall 常滑 → Mentai Park → Costco 中部機場店 <span class="pill pill-shop">最後掃貨</span></h3>
-            <div class="t-desc"><strong>Mentai Park：</strong>免費入場有遊戲區，必買現做明太子大飯糰。<br><strong>Costco：</strong>帶台灣會員卡入場（<strong>僅收 Mastercard 信用卡或日幣現金</strong>）。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">18:00–20:30</div>
-          <div class="t-icon">🎁</div>
-          <div class="t-body">
-            <h3>臨空常滑站搭 1 站回機場 → 領行李・銘品館採買 <span class="pill pill-shop">伴手禮</span></h3>
-            <div class="t-desc">3 樓<strong>銘品館</strong>補齊蝦餅/赤福等最後伴手禮，4 樓藍天城吃晚餐並整理戰利品。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">20:30</div>
-          <div class="t-icon">🛂</div>
-          <div class="t-body">
-            <h3>Peach MM723 報到託運 <span class="pill pill-alert">起飛前 50 分關櫃</span></h3>
-            <div class="t-desc">注意隨身行李每人限 2 件合計 <strong>7kg 以內</strong>（含免稅店提袋），務必提早分裝妥當。</div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-time">22:50–01:30+1</div>
-          <div class="t-icon">✈️</div>
-          <div class="t-body">
-            <h3>Peach MM723｜名古屋 (NGO) → 台北 (TPE) <span class="pill pill-transport">平安返台</span></h3>
-            <div class="t-desc">訂單編號：<strong>JAZHU9</strong>｜12/29 凌晨 01:30 抵達桃園機場第一航廈。</div>
+            <div class="t-top"><h3>回機場領行李・銘品館採買 → Peach MM723 返台 <span class="pill pill-alert">20:30 報到</span></h3>
+              <div class="nav-actions"><a class="map-link dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%B8%B8%E6%BB%91%E9%A7%85&destination=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E9%A7%85&travelmode=transit">🧭 導航</a></div>
+            </div>
+            <div class="t-desc">起飛前 50 分鐘關櫃；隨身行李每人 2 件合計 7kg 以內（含免稅袋）。</div>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- Bottom Checklists -->
     <section id="tips" class="footer-grid">
       <div class="box-card">
         <h3>✅ 行前待確認憑證與預約</h3>
         <ul class="checklist">
           <li><span>☑️</span><span><strong>已確認機票：</strong>Peach 樂桃航空 <code>JAZHU9</code>（12/24 去 02:55 / 12/28 回 22:50）。</span></li>
           <li><span>⬜</span><span><strong>待核對住宿：</strong>Hotel TRS NAGOYA 預訂憑證與入住人數。</span></li>
-          <li><span>⬜</span><span><strong>待核對門票：</strong>12/25 樂高樂園、12/26 白川鄉一日遊（含集合點）、12/27 名古屋港水族館。</span></li>
+          <li><span>⬜</span><span><strong>待核對門票：</strong>12/25 樂高樂園、12/26 白川鄉一日遊、12/27 名古屋港水族館。</span></li>
           <li><span>⬜</span><span><strong>餐廳訂位（8人）：</strong>D1 晚餐 Maruya 鰻魚飯、D4 晚餐（20:30）馬喰一代 飛驒牛。</span></li>
         </ul>
       </div>
       <div class="box-card">
         <h3>🎒 5 大 3 小實用小提醒</h3>
         <ul class="checklist">
-          <li><span>💳</span><span><strong>交通卡：</strong>地鐵、名鐵、青波線全通 <strong>Suica / ICOCA</strong>（iPhone 可直接 Apple Pay 綁卡）。未滿 6 歲免費、國小生半價。</span></li>
-          <li><span>🧥</span><span><strong>禦寒裝備：</strong>白川鄉與高山 12 月底易結冰，小孩請穿<strong>防滑防水靴＋毛帽手套＋暖暖包</strong>。</span></li>
-          <li><span>🛒</span><span><strong>Costco 付款：</strong>日本開市客僅接受 <strong>Mastercard 信用卡或日幣現金</strong>，不收 Visa/JCB。</span></li>
-          <li><span>⚖️</span><span><strong>樂桃限重：</strong>回程隨身行李每人 <strong>2 件合計 7kg</strong>，免稅品袋子也會一併秤重喔！</span></li>
+          <li><span>💳</span><span><strong>交通卡：</strong>地鐵、名鐵、青波線全通 Suica / ICOCA（iPhone 可直接 Apple Pay 綁卡）。</span></li>
+          <li><span>🧥</span><span><strong>禦寒裝備：</strong>白川鄉與高山 12 月底易結冰，小孩請穿防滑防水靴＋毛帽手套。</span></li>
+          <li><span>🛒</span><span><strong>Costco 付款：</strong>僅接受 Mastercard 信用卡或日幣現金，不收 Visa/JCB。</span></li>
+          <li><span>⚖️</span><span><strong>樂桃限重：</strong>回程隨身行李每人 2 件合計 7kg（含免稅品提袋）。</span></li>
         </ul>
       </div>
     </section>
